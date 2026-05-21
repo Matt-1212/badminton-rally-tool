@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-05-21T02:45:52.794067",
+  "task": "point_break",
+  "extractor": "fallback_frame_cnn",
+  "n_videos": 8,
+  "video_ids": [
+    "7Q5JTy88JfQ",
+    "9WVwZSzixh0",
+    "W5zeHpBLEc8",
+    "XVi5mtZYxE4",
+    "rqkSe50BloE",
+    "s4Gi0ypUobY",
+    "smoke_test",
+    "z51tRZP-1eQ"
+  ],
+  "n_folds": 8,
+  "fold_results": [
+    {
+      "held_out_video": "7Q5JTy88JfQ",
+      "train_videos": [
+        "9WVwZSzixh0",
+        "W5zeHpBLEc8",
+        "XVi5mtZYxE4",
+        "rqkSe50BloE",
+        "s4Gi0ypUobY",
+        "smoke_test",
+        "z51tRZP-1eQ"
+      ],
+      "n_train_windows": 45719,
+      "n_val_windows": 6536,
+      "val_accuracy": 0.7899326805385557,
+      "val_f1_weighted": 0.7500872655964803,
+      "val_roc_auc": 0.9839387635284667,
+      "val_precision_weighted": 0.8359828828391371,
+      "val_recall_weighted": 0.7899326805385557
+    },
+    {
+      "held_out_video": "9WVwZSzixh0",
+      "train_videos": [
+        "7Q5JTy88JfQ",
+        "W5zeHpBLEc8",
+        "XVi5mtZYxE4",
+        "rqkSe50BloE",
+        "s4Gi0ypUobY",
+        "smoke_test",
+        "z51tRZP-1eQ"
+      ],
+      "n_train_windows": 42118,
+      "n_val_windows": 10137,
+      "val_accuracy": 0.9604419453487225,
+      "val_f1_weighted": 0.9798218688673075,
+      "val_roc_auc": NaN,
+      "val_precision_weighted": 1.0,
+      "val_recall_weighted": 0.9604419453487225
+    },
+    {
+      "held_out_video": "W5zeHpBLEc8",
+      "train_videos": [
+        "7Q5JTy88JfQ",
+        "9WVwZSzixh0",
+        "XVi5mtZYxE4",
+        "rqkSe50BloE",
+        "s4Gi0ypUobY",
+        "smoke_test",
+        "z51tRZP-1eQ"
+      ],
+      "n_train_windows": 45831,
+      "n_val_windows": 6424,
+      "val_accuracy": 0.9537671232876712,
+      "val_f1_weighted": 0.9539528419207388,
+      "val_roc_auc": 0.9917678083587139,
+      "val_precision_weighted": 0.9543327236744766,
+      "val_recall_weighted": 0.9537671232876712
+    },
+    {
+      "held_out_video": "XVi5mtZYxE4",
+      "train_videos": [
+        "7Q5JTy88JfQ",
+        "9WVwZSzixh0",
+        "W5zeHpBLEc8",
+        "rqkSe50BloE",
+        "s4Gi0ypUobY",
+        "smoke_test",
+        "z51tRZP-1eQ"
+      ],
+      "n_train_windows": 43515,
+      "n_val_windows": 8740,
+      "val_accuracy": 0.7,
+      "val_f1_weighted": 0.8235294117647058,
+      "val_roc_auc": NaN,
+      "val_precision_weighted": 1.0,
+      "val_recall_weighted": 0.7
+    },
+    {
+      "held_out_video": "rqkSe50BloE",
+      "train_videos": [
+        "7Q5JTy88JfQ",
+        "9WVwZSzixh0",
+        "W5zeHpBLEc8",
+        "XVi5mtZYxE4",
+        "s4Gi0ypUobY",
+        "smoke_test",
+        "z51tRZP-1eQ"
+      ],
+      "n_train_windows": 46773,
+      "n_val_windows": 5482,
+      "val_accuracy": 0.8721269609631521,
+      "val_f1_weighted": 0.8622009036936358,
+      "val_roc_auc": 0.9566193905970762,
+      "val_precision_weighted": 0.8831192924161115,
+      "val_recall_weighted": 0.8721269609631521
+    },
+    {
+      "held_out_video": "s4Gi0ypUobY",
+      "train_videos": [
+        "7Q5JTy88JfQ",
+        "9WVwZSzixh0",
+        "W5zeHpBLEc8",
+        "XVi5mtZYxE4",
+        "rqkSe50BloE",
+        "smoke_test",
+        "z51tRZP-1eQ"
+      ],
+      "n_train_windows": 46181,
+      "n_val_windows": 6074,
+      "val_accuracy": 0.6992097464603226,
+      "val_f1_weighted": 0.5792120060137327,
+      "val_roc_auc": 0.7126911053368803,
+      "val_precision_weighted": 0.645793450730787,
+      "val_recall_weighted": 0.6992097464603226
+    },
+    {
+      "held_out_video": "smoke_test",
+      "train_videos": [
+        "7Q5JTy88JfQ",
+        "9WVwZSzixh0",
+        "W5zeHpBLEc8",
+        "XVi5mtZYxE4",
+        "rqkSe50BloE",
+        "s4Gi0ypUobY",
+        "z51tRZP-1eQ"
+      ],
+      "n_train_windows": 52198,
+      "n_val_windows": 57,
+      "val_accuracy": 0.8947368421052632,
+      "val_f1_weighted": 0.9444444444444443,
+      "val_roc_auc": NaN,
+      "val_precision_weighted": 1.0,
+      "val_recall_weighted": 0.8947368421052632
+    },
+    {
+      "held_out_video": "z51tRZP-1eQ",
+      "train_videos": [
+        "7Q5JTy88JfQ",
+        "9WVwZSzixh0",
+        "W5zeHpBLEc8",
+        "XVi5mtZYxE4",
+        "rqkSe50BloE",
+        "s4Gi0ypUobY",
+        "smoke_test"
+      ],
+      "n_train_windows": 43450,
+      "n_val_windows": 8805,
+      "val_accuracy": 0.9226575809199319,
+      "val_f1_weighted": 0.9195061834403994,
+      "val_roc_auc": 0.9819549214798672,
+      "val_precision_weighted": 0.9271471401285595,
+      "val_recall_weighted": 0.9226575809199319
+    }
+  ],
+  "average_metrics": {
+    "val_accuracy": 0.8491,
+    "val_f1_weighted": 0.8516,
+    "val_roc_auc": NaN,
+    "val_precision_weighted": 0.9058,
+    "val_recall_weighted": 0.8491
+  },
+  "warning": "LOVO with only 2 videos has high variance. Each fold trains on 1 video and tests on 1 video. Metrics reflect single-video generalization, not population-level performance. Annotate 5+ videos for reliable estimates."
+}

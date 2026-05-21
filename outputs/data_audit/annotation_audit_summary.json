@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-05-20T06:14:15.934335",
+  "total_projects": 1,
+  "training_ready_projects": 1,
+  "total_game_labels": 2,
+  "total_point_labels": 71,
+  "recommendation": "annotate_more",
+  "recommendation_reason": "Only 1 training-ready project found. LOVO evaluation requires \u22652 projects. Annotate another video and re-validate.",
+  "projects": [
+    {
+      "video_id": "rqkSe50BloE",
+      "errors": [],
+      "warnings": [],
+      "game_count": 2,
+      "point_count": 71,
+      "training_ready": true
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+# GPU-accelerated config for multi-project training with leave-one-video-out evaluation.
+#
+# Backbone: fallback_frame_cnn (ResNet-50 on GPU).
+#   Upgrade to videomaev2 only after confirming HuggingFace transformers install.
+#
+# Usage:
+#   python3 scripts/validate_annotations.py --all-projects
+#   python3 scripts/build_ml_dataset.py --all-projects --config configs/ml_gpu.yaml
+#   python3 scripts/extract_features.py --all-projects --task game_non_game --config configs/ml_gpu.yaml
+#   python3 scripts/extract_features.py --all-projects --task point_break   --config configs/ml_gpu.yaml
+#   python3 scripts/train_model.py --all-projects --task game_non_game --config configs/ml_gpu.yaml
+#   python3 scripts/train_model.py --all-projects --task point_break   --config configs/ml_gpu.yaml
+
+ml:
+  window_size_sec: 2.0
+  stride_sec: 0.5
+  inference_stride_sec: 1.0   # wider stride for inference (2x fewer windows, same accuracy)
+  frame_sample_count: 16
+  frame_resize_short_side: 256
+  crop_size: 224
+  batch_size: 32
+  num_workers: 8
+  device: "cuda"
+  random_seed: 42
+
+  game_label_positive_classes:
+    - accepted
+    - edited
+    - added
+
+  point_label_positive_classes:
+    - accepted
+    - edited
+    - added
+
+  # leave_one_video_out: each video is held out once as the validation set.
+  # Falls back to same_video_temporal when only 1 annotated video is available.
+  split_strategy: "leave_one_video_out"
+  train_ratio: 0.7
+
+  # ResNet-50 on GPU (2048-dim). Honest about actual backbone used.
+  # To try VideoMAE V2: change to "videomaev2" after installing transformers.
+  feature_backbone: "fallback_frame_cnn"
+  feature_cache_dir: "feature_cache"
+
+training:
+  task: "point_break"
+  classifier_type: "mlp"
+  max_epochs: 50
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  early_stopping_patience: 7
+  class_weight: "balanced"
+
+prediction:
+  threshold: 0.5
+  smoothing_window_sec: 2.0
+  min_segment_sec: 2.0
+  merge_gap_sec: 2.0

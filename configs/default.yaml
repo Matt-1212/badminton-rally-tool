@@ -1,0 +1,59 @@
+paths:
+  data_dir: "data"
+  videos_dir: "data/videos"
+  projects_dir: "data/projects"
+  exports_dir: "data/exports"
+
+downloader:
+  # format is chosen at runtime based on ffmpeg availability (see downloader.py)
+  restrict_resolution_height: 720
+
+segmenter:
+  # Legacy rally-level segmenter — kept for reference but not the primary workflow.
+  sample_fps: 1.0
+  min_rally_sec: 4.0
+  max_rally_sec: 90.0
+  merge_gap_sec: 6.0
+  start_buffer_sec: 0.5
+  end_buffer_sec: 0.8
+  motion_threshold: 0.12
+  min_active_ratio: 0.45
+  smoothing_window_sec: 3.0
+  min_gap_between_rallies_sec: 5.0
+  trim_low_motion_edges: true
+  edge_trim_threshold_ratio: 0.55
+  auto_merge_fragments: true
+  fragment_merge_gap_sec: 2.5
+  short_fragment_sec: 5.0
+  short_fragment_merge_gap_sec: 4.0
+
+game_detector:
+  # Primary Stage 1.5 detector: find game-level boundaries (not individual points).
+  # Goal: detect 2–3 long game intervals per match; users manually enter point labels.
+  sample_fps: 0.5               # low fps sufficient for game-level detection
+  min_game_duration_sec: 300.0  # minimum 5 minutes per game
+  max_game_duration_sec: 1800.0 # maximum 30 minutes per game
+  min_gap_between_games_sec: 60.0  # minimum 1-minute gap between games
+  court_view_motion_threshold: 0.08  # lower than rally threshold (sustained light motion)
+  smoothing_window_sec: 10.0    # heavy smoothing to detect game-level activity
+  merge_gap_sec: 90.0           # merge candidate regions within 90s of each other
+  trim_low_activity_edges: true
+  edge_trim_window_sec: 20.0    # edge trim look-ahead in seconds
+  max_games: 3                  # expect at most 3 games in a match
+
+review:
+  preview_buffer_sec: 3.0
+  allow_manual_merge: true
+  merge_preview_buffer_sec: 3.0
+  backup_labels_before_reset: true
+  # Helpers for point labeling speed
+  default_break_between_points_sec: 10.0
+  default_rally_duration_sec: 8.0
+
+export:
+  exclude_rejected: true
+
+analysis:
+  backup_previous_predictions: true
+  backup_previous_expert_labels: true
+  reset_expert_labels_on_force_predict: true

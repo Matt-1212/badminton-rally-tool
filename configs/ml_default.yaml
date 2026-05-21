@@ -1,0 +1,42 @@
+ml:
+  window_size_sec: 2.0
+  stride_sec: 0.5
+  frame_sample_count: 16
+  frame_resize_short_side: 256
+  crop_size: 224
+  batch_size: 8
+  num_workers: 4
+  device: "auto"
+  random_seed: 42
+
+  game_label_positive_classes:
+    - accepted
+    - edited
+    - added
+
+  point_label_positive_classes:
+    - accepted
+    - edited
+    - added
+
+  split_strategy: "same_video_temporal"
+  train_ratio: 0.7
+  val_ratio: 0.3
+
+  feature_backbone: "auto"
+  feature_cache_dir: "feature_cache"
+
+training:
+  task: "point_break"
+  classifier_type: "mlp"
+  max_epochs: 30
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  class_weight: "balanced"
+
+prediction:
+  threshold: 0.5
+  smoothing_window_sec: 2.0
+  min_segment_sec: 2.0
+  merge_gap_sec: 2.0

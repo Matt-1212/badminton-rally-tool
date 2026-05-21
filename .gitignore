@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+data/videos/
+data/projects/
+data/exports/
+*.mp4
+*.mov
+*.avi
+*.mkv
+.DS_Store
+*.egg-info/
+dist/
+build/
+
+# ML model artifacts (large binary files, regenerable via train_model.py)
+outputs/ml_runs/
+outputs/ml_evaluation/2*/
